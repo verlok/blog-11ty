@@ -9,7 +9,7 @@ eleventyNavigation:
 <div class="contact-page">
 	<h1>Contatti</h1>
 	<p class="contact-intro">
-		Puoi contattarmi direttamente, aggiungermi su LinkedIn, X o GitHub, oppure scaricare il mio
+		Puoi contattarmi direttamente, salvare il mio contatto in rubrica, aggiungermi su LinkedIn, GitHub, Bluesky o Instagram, oppure scaricare il mio
 		<abbr title="Curriculum Vitae">CV</abbr>.
 	</p>
 
@@ -17,6 +17,25 @@ eleventyNavigation:
 		<section class="contact-group">
 			<h2 class="contact-group-title">{{ strings.it.directContact }}</h2>
 			<ul class="contact-list">
+				<li>
+					<a href="/andrea-verlicchi.vcf" download="Andrea-Verlicchi.vcf" type="text/vcard" class="contact-card contact-card--primary">
+						<span class="contact-card-main">
+							<span class="contact-icon-badge" aria-hidden="true">
+								<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+									<circle cx="9" cy="7" r="4"></circle>
+									<line x1="19" y1="8" x2="19" y2="14"></line>
+									<line x1="22" y1="11" x2="16" y2="11"></line>
+								</svg>
+							</span>
+							<span class="contact-card-text">
+								<span class="contact-card-title">Aggiungi contatto</span>
+								<span class="contact-card-sub">Salva in rubrica</span>
+							</span>
+						</span>
+						<span class="contact-card-arrow" aria-hidden="true">&darr;</span>
+					</a>
+				</li>
 				<li>
 					<a href="mailto:andrea.verlicchi@gmail.com" class="contact-card contact-card--primary">
 						<span class="contact-card-main">
@@ -107,15 +126,33 @@ eleventyNavigation:
 					</a>
 				</li>
 				<li>
-					<a href="https://twitter.com/verlok" class="contact-card">
+					<a href="https://bsky.app/profile/verlok.bsky.social" class="contact-card">
 						<span class="contact-card-main">
 							<span class="contact-icon-badge" aria-hidden="true">
 								<svg class="icon icon--fill" viewBox="0 0 24 24">
-									<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+									<path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"></path>
 								</svg>
 							</span>
 							<span class="contact-card-text">
-								<span class="contact-card-title">X (Twitter)</span>
+								<span class="contact-card-title">Bluesky</span>
+								<span class="contact-card-sub">@verlok.bsky.social</span>
+							</span>
+						</span>
+						<span class="contact-card-arrow" aria-hidden="true">&#8599;</span>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.instagram.com/verlok/" class="contact-card">
+						<span class="contact-card-main">
+							<span class="contact-icon-badge" aria-hidden="true">
+								<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+									<rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+									<path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+									<line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+								</svg>
+							</span>
+							<span class="contact-card-text">
+								<span class="contact-card-title">Instagram</span>
 								<span class="contact-card-sub">@verlok</span>
 							</span>
 						</span>
