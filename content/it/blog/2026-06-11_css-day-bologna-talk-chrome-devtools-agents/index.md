@@ -10,11 +10,11 @@ tags:
   - accessibility
 layout: layouts/post.njk
 image: ./cover.png
-image_alt: "Ehi Gemini, sistema il CSS!"
+image_alt: "Andrea Verlicchi sul palco del CSS Day di Bologna dietro al podio GrUSP, con alle spalle la slide proiettata del talk"
 ---
 
 <figure>
-	{% image "cover.png", "Ehi Gemini, sistema il CSS!", [648, 1296], "648px" %}
+	{% image "cover.png", "Andrea Verlicchi sul palco del CSS Day di Bologna dietro al podio GrUSP, con alle spalle la slide proiettata del talk", [648, 1296], "648px" %}
 	<figcaption>Talk: "Ehi Gemini, sistema il CSS!" al CSS Day Bologna</figcaption>
 </figure>
 
