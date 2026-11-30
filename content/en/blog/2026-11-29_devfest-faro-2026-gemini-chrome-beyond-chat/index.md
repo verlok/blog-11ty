@@ -18,7 +18,7 @@ image_alt: "Andrea Verlicchi smiling with his hands together in gratitude in fro
 	<figcaption>A grateful hello from Faro, in the Algarve.</figcaption>
 </figure>
 
-I am writing these lines from the train taking me back from Faro to Lisbon: my head is full of takeaways and I am full of gratitude. Over the past few days, I took part as a speaker at [**DevFest Faro 2026: Build, Secure & Scale in the Agentic Era**](https://gdg.community.dev/events/details/google-gdg-faro-presents-devfest-2026-build-secure-amp-scale-in-the-agentic-era/), in the Algarve, Portugal.
+I am writing these lines from the train taking me back from Faro to Lisbon, my head full of takeaways, a few new technologies I jotted down to look into, and full of gratitude for having had the honor of being invited. On Saturday, November 28, I took part as a speaker at [**DevFest Faro 2026: Build, Secure & Scale in the Agentic Era**](https://gdg.community.dev/events/details/google-gdg-faro-presents-devfest-2026-build-secure-amp-scale-in-the-agentic-era/), in the Algarve, Portugal.
 
 I am heading home with a positive memory of an enriching experience, both professionally and personally.
 

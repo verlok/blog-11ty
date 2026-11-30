@@ -18,7 +18,7 @@ image_alt: "Andrea Verlicchi sorridente con le mani giunte in segno di ringrazia
 	<figcaption>Un saluto riconoscente da Faro, in Algarve.</figcaption>
 </figure>
 
-Sto scrivendo queste righe dal treno che mi riporta da Faro a Lisbona: ho la testa piena di spunti e sono pieno di gratitudine. Negli ultimi giorni ho partecipato come speaker al [**DevFest Faro 2026: Build, Secure & Scale in the Agentic Era**](https://gdg.community.dev/events/details/google-gdg-faro-presents-devfest-2026-build-secure-amp-scale-in-the-agentic-era/), nell'Algarve, in Portogallo.
+Sto scrivendo queste righe dal treno che mi riporta da Faro a Lisbona, con la testa piena di spunti, alcune nuove tecnologie che mi sono segnato di approfondire, pieno di gratitudine per aver avuto l'onore di essere stato invitato. Sabato 28 novembre ho partecipato come speaker al [**DevFest Faro 2026: Build, Secure & Scale in the Agentic Era**](https://gdg.community.dev/events/details/google-gdg-faro-presents-devfest-2026-build-secure-amp-scale-in-the-agentic-era/), nell'Algarve, in Portogallo.
 
 Torno a casa con un ricordo positivo di un'esperienza arricchente, sia dal punto di vista professionale che umano.
 
