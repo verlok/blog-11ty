@@ -15,7 +15,7 @@ image_alt: "Andrea Verlicchi speaking on stage at CSS Day Bologna behind the GrU
 
 <figure>
 	{% image "cover.png", "Andrea Verlicchi speaking on stage at CSS Day Bologna behind the GrUSP podium, with his presentation slide projected behind him", [648, 1296], "648px" %}
-	<figcaption>Talk: "Ehi Gemini, sistema il CSS!" at CSS Day Bologna</figcaption>
+	<figcaption>On stage at CSS Day Bologna during the talk "Ehi Gemini, sistema il CSS!"</figcaption>
 </figure>
 
 On <time datetime="2026-06-11">Thursday, June 11th, 2026</time>, I had the pleasure of presenting at the [CSS Day](https://cssday.it/) conference in Bologna.
