@@ -11,7 +11,17 @@ Use this skill when the user asks to draft or create a new blog post. It is the 
 
 Match the existing articles on this blog:
 - **Perspective**: First person ("I", "my workmate Brian", "my dream", etc.).
-- **Tone**: Professional, friendly, enthusiastic, and deeply technical yet accessible.
+- **Tone**: Professional, friendly, direct, and deeply technical yet accessible.
+- **No AI fluff or filler**: Write plainly and concretely, stripping out typical AI-generated padding in both Italian and English:
+  - Avoid inflated adjectives, adverbs, and clichés (e.g., *organico*, *radicale*, *salto di qualità*, *sorprendentemente*, *al contempo*, *fluido*, *seamless*, *delve*, *elevate*, *robust*, *comprehensive*, *game-changer*, *cutting-edge*, *effortlessly*).
+  - Avoid throat-clearing openers and filler transitions (e.g., *Chi segue questo blog sa che…*, *Sul fronte di…*, *Per risolvere il problema alla radice…*, *In today's fast-paced world…*, *When it comes to…*).
+  - Avoid rhetorical contrast formulas (*"non si tratta di X, ma di Y"* / *"it's not about X, it's about Y"*) and generic, preachy conclusions.
+  - Prefer concrete facts, numbers, and plain verbs over decorative prose, and avoid overusing em-dashes (`—`).
+  - Prefer natural prose paragraphs over turning every section into a bullet list; use lists sparingly and avoid the `**Bold label**: explanation` list template.
+  - Avoid over-bolding every tool name or number — use bold selectively for only a few genuinely important anchors.
+  - Avoid formulaic `Topic: A, B, and C` titles or captions when a simpler, more direct sentence sounds more natural.
+  - Avoid AI-style bullet lists that lead with bold or code-formatted version numbers/metadata (e.g., ``* **`19.0.0`**: ...``). Put contextual metadata like version numbers at the **end** of the bullet item in plain-text parentheses — e.g., `... (19.0.0).`
+  - Reserve inline code (`` `backticks` ``) for actual code identifiers, file paths, CLI commands, HTML/CSS attributes, and config keys; do **not** wrap version numbers or issue numbers (`#123`) in backticks.
 - **Topics**: Front-end engineering, web performance, CSS features, JavaScript techniques, browser standards, developer tool automation, and developer life.
 - **Formatting**: Short, readable paragraphs, descriptive headings, clear bullet lists, and fenced code blocks with language identifiers for Prism syntax highlighting.
 
