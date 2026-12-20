@@ -19,9 +19,9 @@ image_alt: "Illustrazione editoriale luminosa che passa da un wireframe a sinist
 	<figcaption>Il restyling di vanilla-lazyload per la 19.2.0.</figcaption>
 </figure>
 
-[vanilla-lazyload](https://github.com/verlok/vanilla-lazyload) è un progetto a cui sono molto affezionato e che gira ancora su moltissimi siti: oggi registra circa **70.000 download a settimana su npm** e oltre **960 milioni di richieste al mese su jsDelivr** (nella top 50 dei pacchetti npm più serviti dal CDN).
+La mia libreria open source [vanilla-lazyload](https://github.com/verlok/vanilla-lazyload) ha sempre meno senso di esistere, ma c'è ancora qualche corner case per cui fa il suo. Continuo a ricevere qualche issue, qualche pull request (principalmente da Dependabot ^_^ ma non solo), e la libreria continua ad avere il suo **miliardino di download mensili su jsDelivr** e quei **70.000 download settimanali su npm**. Ci stava quindi una bella svecchiata.
 
-Negli anni però attorno al codice si erano accumulati vecchi strumenti come Babel, Jest e tracce di Bower, oltre a script di rilascio manuali e una documentazione un po' datata. Con l'aiuto di **Gemini Neon in Antigravity** ho completato la modernizzazione iniziata con la 19.0.0 e ho rilasciato la versione 19.2.0.
+Negli anni attorno al codice si erano accumulati vecchi strumenti come Babel, Jest e tracce di Bower, oltre a script di rilascio manuali e una documentazione un po' datata. Con l'aiuto di **Gemini Neon in Antigravity** ho completato la modernizzazione iniziata con la 19.0.0 e ho rilasciato la versione 19.2.0.
 
 ## Dalla 19.0.0 alla 19.2.0
 

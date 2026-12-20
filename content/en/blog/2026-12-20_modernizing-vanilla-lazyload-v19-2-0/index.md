@@ -19,9 +19,9 @@ image_alt: "Bright editorial illustration transitioning from a left-hand wirefra
 	<figcaption>Giving vanilla-lazyload a modern refresh for v19.2.0.</figcaption>
 </figure>
 
-[vanilla-lazyload](https://github.com/verlok/vanilla-lazyload) is a project I care a lot about, and it still runs on a huge number of sites: right now it gets around **70,000 downloads a week on npm** and over **960 million requests a month on jsDelivr** (in the top 50 most-requested npm packages on the CDN).
+My open-source library [vanilla-lazyload](https://github.com/verlok/vanilla-lazyload) has less and less reason to exist, yet there are still a few corner cases where it does its job. I still get the occasional issue and pull request (mostly from Dependabot ^_^, though not only), and the library keeps pulling in its **roughly one billion monthly requests on jsDelivr** along with **70,000 weekly downloads on npm**. So it definitely deserved a nice refresh.
 
-Over the years, though, old tools like Babel, Jest, and remnants of Bower had piled up around the codebase, alongside manual release scripts and slightly dated docs. With the help of **Gemini Neon in Antigravity**, I finished the modernization that started with 19.0.0 and shipped version 19.2.0.
+Over the years, old tools like Babel, Jest, and remnants of Bower had piled up around the codebase, alongside manual release scripts and slightly dated docs. With the help of **Gemini Neon in Antigravity**, I finished the modernization that started with 19.0.0 and shipped version 19.2.0.
 
 ## From 19.0.0 to 19.2.0
 
