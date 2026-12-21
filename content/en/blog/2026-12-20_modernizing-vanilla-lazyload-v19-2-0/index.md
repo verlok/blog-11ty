@@ -1,6 +1,6 @@
 ---
-title: "How I Modernized vanilla-lazyload Through v19.2.0"
-description: "From 19.0 to 19.2.0 with Gemini Neon in Antigravity: ES6 class, WeakMap, Vitest, Playwright, the Lazy anything section, and automated npm OIDC releases."
+title: "I finally modernized the code of vanilla-lazyload"
+description: "After years of putting it off, I finally refreshed vanilla-lazyload: modern ES6 code, Vitest and Playwright tests, honest docs, and automated releases."
 date: 2026-12-20
 tags:
   - vanilla-lazyload
@@ -16,51 +16,39 @@ image_alt: "Bright editorial illustration transitioning from a left-hand wirefra
 
 <figure>
 	{% image "cover.jpg", "Bright editorial illustration transitioning from a left-hand wireframe blueprint into a modern browser viewport with lazy-loaded cards, a green 99 performance gauge, v19.2.0 and 2.9 kB badges, and the logos of JavaScript, TypeScript, Vitest, Playwright, Rollup, ESLint, GitHub Actions, and npm on the right.", [648, 1296], "648px", false %}
-	<figcaption>Giving vanilla-lazyload a modern refresh for v19.2.0.</figcaption>
+	<figcaption>A long-overdue refresh for vanilla-lazyload.</figcaption>
 </figure>
 
 My open-source library [vanilla-lazyload](https://github.com/verlok/vanilla-lazyload) has less and less reason to exist, yet there are still a few corner cases where it does its job. I still get the occasional issue and pull request (mostly from Dependabot ^_^, though not only), and the library keeps pulling in its **roughly one billion monthly requests on jsDelivr** along with **70,000 weekly downloads on npm**. So it definitely deserved a nice refresh.
 
-Over the years, old tools like Babel, Jest, and remnants of Bower had piled up around the codebase, alongside manual release scripts and slightly dated docs. With the help of **Gemini Neon in Antigravity**, I finished the modernization that started with 19.0.0 and shipped version 19.2.0.
+The problem was that opening the repo had started to feel like stepping into a time capsule. Years of old tooling had piled up around the codebase (Babel, Jest, even lingering traces of Bower), releases were still completely manual, and parts of the documentation still read like native lazy loading didn't exist yet. I had been putting off a proper cleanup for ages because it was never exciting enough to spend a whole weekend on. Pairing with **Gemini Neon in Antigravity** finally gave me the push to get it all done.
 
-## From 19.0.0 to 19.2.0
+## Leaving old JavaScript behind
 
-The v19 work had been moving forward for a while, one step at a time:
+When a library has been around for more than a decade, fossils accumulate everywhere. You find old AMD wrappers, Babel polyfills for `Object.assign()`, workarounds for long-gone Chromium quirks, and pre-ES6 habits that made sense back in the day.
 
-* New Rollup setup, ES6 modules (ESM) with tree-shaking, an ESM demo (`demos/esm.html`), and removal of the old AMD module and its demos (19.0.0).
-* Bundler compatibility fixes (#609), removal of the Babel polyfill for `Object.assign()` (#611), and npm package file cleanup (19.0.1–19.0.5).
-* Initial cross-browser end-to-end tests (19.1.0).
-* Removal of legacy `image-set` code for older Chromium versions, unobserve fix for `data-bg-multi` and `data-bg-set` when `unobserve_completed` is enabled (#651), ES2015 bundles, and inclusion of `CHANGELOG.md` in the package (19.1.1–19.1.4).
-* Internal code refactoring, improved TypeScript definitions, updated toolchain and test suites, refreshed documentation, and automated releases (19.2.0).
+My goal was to bring the internals into modern JavaScript without breaking the public API that so many sites still depend on. `LazyLoad` is now a proper ES6 class instead of a constructor-and-prototype setup, and instead of attaching a custom `llEvLisnrs` property directly to DOM nodes, event listeners live cleanly inside a `WeakMap`. The package also ships real ES modules with tree-shaking alongside the IIFE and UMD bundles, with AMD finally gone for good.
 
-## Code and TypeScript Typings in 19.2.0
+While my hands were already in the code, I also cleared out a few bugs and rough edges that had been sitting there for a while. Calling `destroy()` now cleans up everything properly and won't choke if called on an already-destroyed instance, loading counters stay accurate when paired with native `loading="lazy"`, and all the attribute restoration logic (including `restore_on_error`) now lives in one place inside `restoreAttributes.js`. I also brought the TypeScript definitions in `typings/lazyload.d.ts` back in line with how the library actually behaves, fixing nullable options, optional parameters, and clarifying that `data-bg` and `data-bg-hidpi` expect a plain URL rather than `url(...)`.
 
-In 19.2.0 I cleaned up the internals while keeping the public API unchanged. `LazyLoad` is now a real ES6 class with a constructor, instance methods, and static `LazyLoad.load` and `LazyLoad.resetStatus` methods. Instead of hanging a custom `llEvLisnrs` property on DOM nodes, event listeners are now tracked in a `WeakMap`.
+## Tests I can actually trust
 
-I also fixed a few lingering issues: `destroy()` now performs full cleanup and guards against calls on already-destroyed instances, loading counters behave properly with native `loading="lazy"`, and all attribute restoration logic (including `restore_on_error`) has been unified in `restoreAttributes.js`.
+Replacing Babel, Jest, and those Bower remnants with Rollup, ESLint flat config, Prettier, and **Vitest** already made the project much nicer to work on. Even after all the refactoring, `dist/lazyload.min.js` still sits right around 2.9 kB gzipped.
 
-Alongside that, I updated the TypeScript definitions in `typings/lazyload.d.ts`, adding the `LazyLoadElements` type, making `container` and `thresholds` nullable, making `settings` optional in `LazyLoad.load`, and adding the `elements` parameter to `loadAll`. I also clarified that `data-bg` and `data-bg-hidpi` expect a raw URL without `url(...)`.
+What really changed my confidence, though, is end-to-end testing. Testing a lazy-loading library properly has always been awkward, because everything hinges on `IntersectionObserver`, scroll behavior, and viewport timing, which unit tests can only simulate up to a point. Alongside the 114 unit tests in Vitest, I set up a **Playwright** suite of 190 tests that runs directly against the real pages in `/demos/` across Chromium, Firefox, WebKit, Mobile Chrome, and Mobile Safari. Seeing the actual demos scroll and load across all five browser profiles before shipping takes away a lot of guesswork.
 
-## Build, Linting, and Tests
+## Being honest about when you still need it
 
-I removed Babel, Jest, and the remnants of Bower in favor of a current stack. Unit tests now run on **Vitest** (17 files, 114 tests), and for end-to-end coverage I set up a **Playwright** suite of 190 tests running directly against the real demos in `/demos/` across 5 browsers and profiles: Chromium, Firefox, WebKit, Mobile Chrome, and Mobile Safari. For a library that relies on `IntersectionObserver`, scrolling, and viewport behavior, testing the actual demos across every engine before releasing gives much better confidence.
+A few years ago I wrote a post here asking [whether we still need lazy loading libraries and `data-src`](/en/blog/do-we-still-need-lazy-loading-libraries-data-src/). I wanted the repository's own `README.md` ([#548](https://github.com/verlok/vanilla-lazyload/issues/548)) to be just as straightforward, so I reworked it and added a **"Lazy anything"** section ([#547](https://github.com/verlok/vanilla-lazyload/issues/547)).
 
-For bundling and code quality I upgraded to ESLint 10 (with flat config), Prettier 3, and Rollup 4 for the IIFE, UMD, and ESM bundles. Even with all the changes, `dist/lazyload.min.js` still weighs in at around 2.9 kB gzipped.
+If you only need to lazy-load regular `<img>` and `<iframe>` tags today, native `loading="lazy"` is enough and you don't need my library. Where `vanilla-lazyload` still earns its keep is everything native lazy loading doesn't cover: CSS background images (`data-bg`, `data-bg-multi`), `<video>` elements, canceling in-flight downloads when an element leaves the viewport (`cancel_on_exit`), custom thresholds or scroll containers, and situations where you need callbacks or CSS classes to react to loading and error states.
 
-## Updated README and the "Lazy anything" Section
+## Never doing a manual release again
 
-A few years ago I asked on this blog [whether we still need lazy loading libraries and `data-src`](/en/blog/do-we-still-need-lazy-loading-libraries-data-src/). I reworked `README.md` ([#548](https://github.com/verlok/vanilla-lazyload/issues/548)) and added the **"Lazy anything"** section ([#547](https://github.com/verlok/vanilla-lazyload/issues/547)) to spell out clearly when the library makes sense and when it doesn't.
+Honestly, one of the biggest reasons small open-source projects stall is release friction. Having to verify version strings across several files, run builds and tests by hand, zip `dist/`, fight npm's 2FA policy or rotate `NPM_TOKEN` secrets, paste notes into a GitHub Release, and remember to redeploy the demos turns even a one-line fix into a chore.
 
-For standard `<img>` and `<iframe>` elements, native `loading="lazy"` is enough today. `vanilla-lazyload` still makes sense for CSS backgrounds (`data-bg`, `data-bg-multi`), `<video>` elements, canceling downloads when an element leaves the viewport (`cancel_on_exit`), custom thresholds or scroll containers, and whenever you need callbacks or CSS classes for loading and error states.
+Now `.github/workflows/release.yml` handles the whole thing as soon as I push a `v*.*.*` tag. It checks that the version matches across `package.json`, `package-lock.json`, `README.md`, and `CHANGELOG.md`, runs lint, build, Vitest, and Playwright, publishes to npm using OIDC Trusted Publishing with `--provenance` (no stored npm tokens, no 2FA friction), creates the GitHub Release from `CHANGELOG.md` with the zipped `dist/` folder, and updates the live demos on GitHub Pages. I also added a local skill in `.agents/skills/release/SKILL.md` so future-me doesn't have to remember the release checklist six months from now.
 
-## Automated Releases with GitHub Actions and npm OIDC
+## Worth the cleanup
 
-The last thing I wanted to fix was the release process, which I was still doing by hand. I added `.github/workflows/release.yml`, triggered on `v*.*.*` tag pushes, running four jobs in sequence.
-
-First, `verify` checks that the tag version matches `package.json`, `package-lock.json`, `README.md`, and `CHANGELOG.md`, then runs lint, build, Vitest, and Playwright. Once that passes, `publish-npm` publishes the package with **npm OIDC Trusted Publishing** and `--provenance`: no `NPM_TOKEN` stored in GitHub secrets and no friction with npmjs.com's strict 2FA policy. Next, `github-release` pulls the release notes from `CHANGELOG.md`, zips `dist/`, and creates the GitHub Release. Finally, `deploy-pages` updates the demos site on GitHub Pages via GitHub Actions (Jekyll + `demos/` + `dist/`): to let it run on tags, all it took was adding `v*.*.*` to the `github-pages` environment protection rules.
-
-For future releases I also added a local skill in `.agents/skills/release/SKILL.md` to walk through the steps.
-
-## 19.2.0 Is Online
-
-The new pipeline went through smoothly on the first run and 19.2.0 is live (here is the [GitHub Actions workflow run](https://github.com/verlok/vanilla-lazyload/actions/runs/50473899651)). I had been putting this cleanup off for a long time, and doing it with Gemini Neon in Antigravity let me wrap it up quickly. As always, the code is on [GitHub](https://github.com/verlok/vanilla-lazyload) and the package is on [npm](https://www.npmjs.com/package/vanilla-lazyload).
+The new pipeline went through smoothly on the first try, and version 19.2.0 is now live (here is the [GitHub Actions run](https://github.com/verlok/vanilla-lazyload/actions/runs/50473899651)). Doing this kind of long-overdue maintenance with Gemini Neon in Antigravity turned a chore I had been dreading into something quick and genuinely satisfying. As always, the code is on [GitHub](https://github.com/verlok/vanilla-lazyload) and the package is on [npm](https://www.npmjs.com/package/vanilla-lazyload).
