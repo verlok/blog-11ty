@@ -1,5 +1,5 @@
 ---
-title: "I finally modernized the code of vanilla-lazyload"
+title: "I finally modernized vanilla-lazyload"
 description: "After years of putting it off, I finally refreshed vanilla-lazyload: modern ES6 code, Vitest and Playwright tests, honest docs, and automated releases."
 date: 2026-12-20
 tags:
@@ -19,7 +19,7 @@ image_alt: "Bright editorial illustration transitioning from a left-hand wirefra
 	<figcaption>A long-overdue refresh for vanilla-lazyload.</figcaption>
 </figure>
 
-My open-source library [vanilla-lazyload](https://github.com/verlok/vanilla-lazyload) has less and less reason to exist, yet there are still a few corner cases where it does its job. I still get the occasional issue and pull request (mostly from Dependabot ^_^, though not only), and the library keeps pulling in its **roughly one billion monthly requests on jsDelivr** along with **70,000 weekly downloads on npm**. So it definitely deserved a nice refresh.
+My open-source library [vanilla-lazyload](https://github.com/verlok/vanilla-lazyload) has less and less reason to exist, yet there are still a few corner cases where it does its job. I still get the occasional issue and pull request (mostly, though not exclusively, from Dependabot ^_^), and the library keeps pulling in **roughly one billion monthly requests on jsDelivr** along with **70,000 weekly downloads on npm**. So it definitely deserved a nice refresh.
 
 The problem was that opening the repo had started to feel like stepping into a time capsule. Years of old tooling had piled up around the codebase (Babel, Jest, even lingering traces of Bower), releases were still completely manual, and parts of the documentation still read like native lazy loading didn't exist yet. I had been putting off a proper cleanup for ages because it was never exciting enough to spend a whole weekend on. Pairing with **Gemini Neon in Antigravity** finally gave me the push to get it all done.
 
@@ -29,13 +29,13 @@ When a library has been around for more than a decade, fossils accumulate everyw
 
 My goal was to bring the internals into modern JavaScript without breaking the public API that so many sites still depend on. `LazyLoad` is now a proper ES6 class instead of a constructor-and-prototype setup, and instead of attaching a custom `llEvLisnrs` property directly to DOM nodes, event listeners live cleanly inside a `WeakMap`. The package also ships real ES modules with tree-shaking alongside the IIFE and UMD bundles, with AMD finally gone for good.
 
-While my hands were already in the code, I also cleared out a few bugs and rough edges that had been sitting there for a while. Calling `destroy()` now cleans up everything properly and won't choke if called on an already-destroyed instance, loading counters stay accurate when paired with native `loading="lazy"`, and all the attribute restoration logic (including `restore_on_error`) now lives in one place inside `restoreAttributes.js`. I also brought the TypeScript definitions in `typings/lazyload.d.ts` back in line with how the library actually behaves, fixing nullable options, optional parameters, and clarifying that `data-bg` and `data-bg-hidpi` expect a plain URL rather than `url(...)`.
+While I was already in there, I also cleared out a few bugs and rough edges that had been sitting there for a while. Calling `destroy()` now cleans up everything properly and won't choke if called on an already-destroyed instance, loading counters stay accurate when paired with native `loading="lazy"`, and all the attribute restoration logic (including `restore_on_error`) now lives in one place inside `restoreAttributes.js`. I also brought the TypeScript definitions in `typings/lazyload.d.ts` back in line with how the library actually behaves, fixing nullable options, optional parameters, and clarifying that `data-bg` and `data-bg-hidpi` expect a plain URL rather than `url(...)`.
 
 ## Tests I can actually trust
 
 Replacing Babel, Jest, and those Bower remnants with Rollup, ESLint flat config, Prettier, and **Vitest** already made the project much nicer to work on. Even after all the refactoring, `dist/lazyload.min.js` still sits right around 2.9 kB gzipped.
 
-What really changed my confidence, though, is end-to-end testing. Testing a lazy-loading library properly has always been awkward, because everything hinges on `IntersectionObserver`, scroll behavior, and viewport timing, which unit tests can only simulate up to a point. Alongside the 114 unit tests in Vitest, I set up a **Playwright** suite of 190 tests that runs directly against the real pages in `/demos/` across Chromium, Firefox, WebKit, Mobile Chrome, and Mobile Safari. Seeing the actual demos scroll and load across all five browser profiles before shipping takes away a lot of guesswork.
+What really gave me peace of mind, though, is end-to-end testing. Testing a lazy-loading library properly has always been awkward, because everything hinges on `IntersectionObserver`, scroll behavior, and viewport timing, which unit tests can only simulate up to a point. Alongside the 114 unit tests in Vitest, I set up a **Playwright** suite of 190 tests that runs directly against the real pages in `/demos/` across Chromium, Firefox, WebKit, Mobile Chrome, and Mobile Safari. Seeing the actual demos scroll and load across all five browser profiles before shipping takes away a lot of guesswork.
 
 ## Being honest about when you still need it
 
